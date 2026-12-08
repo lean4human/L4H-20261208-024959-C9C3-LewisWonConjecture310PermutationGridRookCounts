@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024959-C9C3-LewisWonConjecture310PermutationGridRookCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following statement true? A positive integer $r$ is the number of complete non-attacking rook placements of some permutation grid if and only if $r\\ne 4$, $r\\ne 12$, and $r\\not\\equiv 3\\pmod{4}$.",
+          "title": "Lewis–Won Conjecture 3.10 on rook-placement counts of permutation grids",
+          "value": "The conjecture proposes an exact characterization of the possible positive values of the permanent of the word-intersection matrix of a permutation grid."
+        },
+        "zh": {
+          "statement": "以下命题是否成立？正整数 $r$ 能作为某个置换格的完整非攻击车放置数，当且仅当 $r\\ne 4$、$r\\ne 12$ 且 $r\\not\\equiv 3\\pmod{4}$。",
+          "title": "Lewis–Won 猜想 3.10：置换格中的车放置计数",
+          "value": "这个猜想试图精确刻画置换格的横纵词交叉矩阵的积和式可以取到哪些正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "arXiv:2609.03081v1, §3.3, Conjecture 3.10 (p. 16), with the definitions in §2 (p. 3) and §3.2.",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won posed the conjecture and reported the occurrence of eligible counts through 108. The trureturing contributors formalized a refutation using the permutation (2, 7, 4, 8, 1, 6, 3, 5), whose grid has 155 complete rook placements, at the cited fixed revision.",
+        "revision": "e8efe8246566a94744e360b4a569fb948ce56a76",
+        "sha256": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1"
+      },
+      "state": "preparing",
+      "target_digest": "c08a8f15237b0bee394834fc8ee2fe33636db1b33bd840a001d52294690f90ac"
+    }
+  }
 }
