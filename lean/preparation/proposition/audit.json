@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A black boundary square produces no word on its empty side. The single all-black cell at n = 1 gives zero words and one placement, the empty set. The Lean adapter checks that an order-zero grid also gives one placement, already attained at order one.",
+      "clause": "permutation-grid",
+      "conclusion": "Each row and each column has exactly one black square, as required by §3.2.",
+      "definitions": "The complement of the graph of w consists exactly of the white cells.",
+      "dependencies": "The frozen target uses the four listed Mathlib imports for finite sets, products, ordered finite indices and permutations. The separately checked adapter imports the exact Target and the pinned TrureTuring module.",
+      "hypotheses": "The existential grid witness has n > 0.",
+      "nonvacuity": "Equiv.refl (Fin 1) gives a valid grid and the order-eight permutation exhibits an additional count.",
+      "quantifiers": "For arbitrary positive n, w is any member of Equiv.Perm (Fin n), with row and column positions in Fin n.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.10 in arXiv:2609.03081v1, §3.3, p. 16. The 155-placement refutation is credited to the TrureTuring contributors at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, CrosswordPermutationGridRefutation.result (Blueprint Theorem 1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A black boundary square produces no word on its empty side. The single all-black cell at n = 1 gives zero words and one placement, the empty set. The Lean adapter checks that an order-zero grid also gives one placement, already attained at order one. A singleton white word is a valid run and its only cell is related to itself.",
+      "clause": "word-intervals",
+      "conclusion": "Relation membership is the paper's same-word condition for both axes.",
+      "definitions": "All cells of the closed interval must be white, which exactly identifies a common maximal white run in the corresponding row or column.",
+      "dependencies": "The frozen target uses the four listed Mathlib imports for finite sets, products, ordered finite indices and permutations. The separately checked adapter imports the exact Target and the pinned TrureTuring module.",
+      "hypotheses": "The placement applies these relations to white cells.",
+      "nonvacuity": "The witness grid has 56 white cells partitioned into 14 words in each direction.",
+      "quantifiers": "The analogous predicates apply to every pair of cells, quantifying over all horizontal or vertical indices between them.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.10 in arXiv:2609.03081v1, §3.3, p. 16. The 155-placement refutation is credited to the TrureTuring contributors at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, CrosswordPermutationGridRefutation.result (Blueprint Theorem 1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A black boundary square produces no word on its empty side. The single all-black cell at n = 1 gives zero words and one placement, the empty set. The Lean adapter checks that an order-zero grid also gives one placement, already attained at order one.",
+      "clause": "complete-placement",
+      "conclusion": "The counted placements meet each across and down word exactly once, as required by the paper.",
+      "definitions": "R ⊆ W and pairwise avoidance give at most one rook per word. Coverage of each white cell gives at least one per word. The powerset filter counts the qualifying R as sets.",
+      "dependencies": "The frozen target uses the four listed Mathlib imports for finite sets, products, ordered finite indices and permutations. The separately checked adapter imports the exact Target and the pinned TrureTuring module.",
+      "hypotheses": "Only actual white cells can be rooks, and each word is a nonempty run by §2.",
+      "nonvacuity": "For w = (2, 7, 4, 8, 1, 6, 3, 5) at n = 8, the 14-by-14 word-intersection matrix has permanent 155, independently recomputed by inclusion–exclusion. The same count is certified by the pinned Lean module. Since 155 mod 4 = 3, the necessary direction fails.",
+      "quantifiers": "Each distinct pair of rooks in R is checked in both directions of play. Each white cell c must have a rook sharing its across word and a rook sharing its down word.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.10 in arXiv:2609.03081v1, §3.3, p. 16. The 155-placement refutation is credited to the TrureTuring contributors at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, CrosswordPermutationGridRefutation.result (Blueprint Theorem 1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A black boundary square produces no word on its empty side. The single all-black cell at n = 1 gives zero words and one placement, the empty set. The Lean adapter checks that an order-zero grid also gives one placement, already attained at order one. r = 0 is outside the outer hypothesis.",
+      "clause": "positive-count-iff",
+      "conclusion": "The iff retains both implication directions and all three exclusions, r ≠ 4, r ≠ 12 and r % 4 ≠ 3.",
+      "definitions": "lewisWonRookCount is the cardinality of the white powerset filtered by complete non-attacking placement.",
+      "dependencies": "The frozen target uses the four listed Mathlib imports for finite sets, products, ordered finite indices and permutations. The separately checked adapter imports the exact Target and the pinned TrureTuring module.",
+      "hypotheses": "The hypothesis 0 < r expresses positivity. The condition 0 < n follows the grid convention beginning at n = 1.",
+      "nonvacuity": "For w = (2, 7, 4, 8, 1, 6, 3, 5) at n = 8, the 14-by-14 word-intersection matrix has permanent 155, independently recomputed by inclusion–exclusion. The same count is certified by the pinned Lean module. Since 155 mod 4 = 3, the necessary direction fails.",
+      "quantifiers": "Every positive natural r is tested, and the existence quantifier permits any positive grid order and permutation.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.10 in arXiv:2609.03081v1, §3.3, p. 16. The 155-placement refutation is credited to the TrureTuring contributors at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, CrosswordPermutationGridRefutation.result (Blueprint Theorem 1.23).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2074361b7a9582db6b27527bee842a11674eb32e6d898ac384043c82b09eac93",
+  "repository": "lean4human/L4H-20261208-024959-C9C3-LewisWonConjecture310PermutationGridRookCounts",
+  "reviewer_operation": "site-review-euqvAMCmHQzTfeZKnaB-nRntxVmzjOtXPhJMSMGPxJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared §2, §3.2 and Conjecture 3.10 on p. 16 of the fixed v1 PDF with the frozen manuscript, both publication languages and the repository's Target.lean. The iff and all three exclusions are preserved, and the equality counts exactly the complete white-cell placements for the unrestricted positive grid order and permutation. The adapter checks order zero and order one both give count one, which also establishes equivalence to the pinned upstream formulation. I independently computed the permanent 155 from the witness's maximal white runs and compiled the pinned result and exact-target Lean adapter. The original-conjecture and prior-solution references credit the original statement and subsequent formal refutation respectively.",
+  "source_digest": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1",
+  "target_id": "proposition"
+}

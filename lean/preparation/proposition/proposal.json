@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$ and a permutation $w$ of $\\{1,\\ldots,n\\}$, the $n\\times n$ permutation grid has black squares exactly at $(i,w(i))$ and all other squares white.",
+      "id": "permutation-grid",
+      "lean_fragment": "Finset.univ.filter (fun c => w c.1 ≠ c.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An across word is a nonempty maximal consecutive run of white squares within one row. A down word is defined in the same way within one column.",
+      "id": "word-intervals",
+      "lean_fragment": "c.1 = d.1 ∧ ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A non-attacking placement is a subset of the white squares with at most one square in each across and down word. It is complete if every across and down word contains exactly one chosen square.",
+      "id": "complete-placement",
+      "lean_fragment": "∀ c ∈ W, (∃ d ∈ R, lewisWonSameAcross W c d) ∧ (∃ d ∈ R, lewisWonSameDown W c d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following statement true? A positive integer $r$ is the number of complete non-attacking rook placements of some permutation grid if and only if $r\\ne 4$, $r\\ne 12$, and $r\\not\\equiv 3\\pmod{4}$.",
+      "id": "positive-count-iff",
+      "lean_fragment": "∀ r : ℕ, 0 < r →\n    ( (∃ n : ℕ, 0 < n ∧ ∃ w : Equiv.Perm (Fin n), lewisWonRookCount (lewisWonWhiteCells w) = r)\n      ↔ (r ≠ 4 ∧ r ≠ 12 ∧ r % 4 ≠ 3) )",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8efe8246566a94744e360b4a569fb948ce56a76",
+  "reading": {
+    "en": {
+      "contribution": "The authors reported occurrence of the admissible positive counts through 108. The permutation (2, 7, 4, 8, 1, 6, 3, 5) gives 155 complete non-attacking placements, so occurrence does not imply the three exclusions.",
+      "credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.10 in arXiv:2609.03081v1, §3.3, p. 16. The 155-placement refutation is credited to the TrureTuring contributors at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, CrosswordPermutationGridRefutation.result (Blueprint Theorem 1.23).",
+      "motivation": "The conjecture asks which positive integers can be permanents of the word-intersection matrices of permutation grids.",
+      "statement": "Is the following statement true? A positive integer $r$ is the number of complete non-attacking rook placements of some permutation grid if and only if $r\\ne 4$, $r\\ne 12$, and $r\\not\\equiv 3\\pmod{4}$.",
+      "title": "Lewis–Won Conjecture 3.10 on rook-placement counts of permutation grids"
+    },
+    "zh": {
+      "contribution": "原作者报告了 108 以内满足三项排除条件的正整数均可取到。置换 (2, 7, 4, 8, 1, 6, 3, 5) 有 155 种完整非攻击车放置，且 155 除以 4 余 3，因此猜想的必要方向失败。",
+      "credit": "Joel Brewster Lewis 与 Robert Won 在 arXiv:2609.03081v1 §3.3 第 16 页提出猜想。155 反例的形式化归功于 TrureTuring 贡献者，见固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 CrosswordPermutationGridRefutation.result 和 Blueprint 定理 1.23。",
+      "motivation": "猜想询问置换格的横纵词交叉矩阵的积和式能取到哪些正整数。",
+      "statement": "以下命题是否成立？正整数 $r$ 能作为某个置换格的完整非攻击车放置数，当且仅当 $r\\ne 4$、$r\\ne 12$ 且 $r\\not\\equiv 3\\pmod{4}$。",
+      "title": "Lewis–Won 猜想 3.10：置换格中的车放置计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024959-C9C3-LewisWonConjecture310PermutationGridRookCounts",
+  "review_scope": {
+    "boundary_cases": "A black boundary square produces no word on its empty side. The single all-black cell at n = 1 gives zero words and one placement, the empty set. The Lean adapter checks that an order-zero grid also gives one placement, already attained at order one.",
+    "correspondence": {
+      "conclusion": "The equality of the particular grid's count to r sits inside the existential. The iff relates existence of that grid to the conjunction of the three exclusions.",
+      "correspondence": "Fin n shifts row and column indices by one. Inclusive white intervals identify precisely the cells of a word. Pairwise avoidance gives uniqueness and coverage for every white cell gives existence for every nonempty word. The powerset filter counts each distinct qualifying white subset once. Natural-number remainder expresses the paper's congruence.",
+      "definitions": "Section 3.2 fixes black squares (i,w(i)). Section 2 defines across and down words as maximal contiguous white runs and counts complete non-attacking placements, meeting each such run exactly once.",
+      "hypotheses": "The outer quantifier assumes 0 < r. The existential order is positive and carries no upper bound, and w ranges over all permutations of that order.",
+      "reviewer": "site-review-euqvAMCmHQzTfeZKnaB-nRntxVmzjOtXPhJMSMGPxJA",
+      "scope": "The target states the full Conjecture 3.10 over permutation grids. The preceding computations for n ≤ 8 and eligible r ≤ 108 are supporting evidence in the paper. Conjecture 3.9 concerns skew-merged permutations, Conjecture 3.17 concerns maximizers, and Question 4.2 concerns general crossword grids.",
+      "source_statement": "Conjecture 3.10 on p. 16 of arXiv:2609.03081v1 states that a positive integer r occurs as a permutation-grid rook-placement count iff r ≠ 4, r ≠ 12 and r is not 3 modulo 4."
+    },
+    "dependencies": "The frozen target uses the four listed Mathlib imports for finite sets, products, ordered finite indices and permutations. The separately checked adapter imports the exact Target and the pinned TrureTuring module.",
+    "domains": "Positive natural numbers r and arbitrary positive orders n. The grid has row and column index type Fin n and w is any bijection of Fin n. Each placement is a finite subset of white cells.",
+    "nonvacuity": "For w = (2, 7, 4, 8, 1, 6, 3, 5) at n = 8, the 14-by-14 word-intersection matrix has permanent 155, independently recomputed by inclusion–exclusion. The same count is certified by the pinned Lean module. Since 155 mod 4 = 3, the necessary direction fails.",
+    "preparer": "site-publication-e8efe8246566a94744e360b4a569fb948ce56a76",
+    "reviewer": "site-review-euqvAMCmHQzTfeZKnaB-nRntxVmzjOtXPhJMSMGPxJA",
+    "source_sha256": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1",
+    "target_digest": "c08a8f15237b0bee394834fc8ee2fe33636db1b33bd840a001d52294690f90ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "arXiv:2609.03081v1, §3.3, Conjecture 3.10 (p. 16), with the definitions in §2 (p. 3) and §3.2.",
+    "path": "README.md",
+    "prior_credit": "Lewis and Won posed the conjecture and reported the occurrence of eligible counts through 108. The trureturing contributors formalized a refutation using the permutation (2, 7, 4, 8, 1, 6, 3, 5), whose grid has 155 complete rook placements, at the cited fixed revision.",
+    "revision": "e8efe8246566a94744e360b4a569fb948ce56a76",
+    "sha256": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1"
+  },
+  "source_digest": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1",
+  "sources": {
+    "README.md": {
+      "sha256": "1ce6e2c4b1abcebcdf301e3ea99f3d103512d56196ba755000def0d3042f7ca1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Order.Fin.Basic\n\n/-- A cell is a pair of row and column indices. -/\nabbrev LewisWonCell (n : ℕ) := Fin n × Fin n\n\n/-- The white cells of the permutation grid. The black cell of row i is (i, w i). -/\ndef lewisWonWhiteCells {n : ℕ} (w : Equiv.Perm (Fin n)) : Finset (LewisWonCell n) :=\n  Finset.univ.filter (fun c => w c.1 ≠ c.2)\n\n/-- Two cells share an across word exactly when they are in the same row\nand the horizontal interval between them consists entirely of white cells. -/\ndef lewisWonSameAcross {n : ℕ} (W : Finset (LewisWonCell n)) (c d : LewisWonCell n) : Prop :=\n  c.1 = d.1 ∧ ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ W\n\n/-- The analogous vertical condition for a down word. -/\ndef lewisWonSameDown {n : ℕ} (W : Finset (LewisWonCell n)) (c d : LewisWonCell n) : Prop :=\n  c.2 = d.2 ∧ ∀ i : Fin n, min c.1 d.1 ≤ i → i ≤ max c.1 d.1 → (i, c.2) ∈ W\n\n/-- A complete non-attacking placement uses white cells and meets each word exactly once.\nThe pairwise condition gives uniqueness, and coverage of each white cell gives existence. -/\ndef lewisWonCompletePlacement {n : ℕ}\n    (W R : Finset (LewisWonCell n)) : Prop :=\n  R ⊆ W ∧\n    (∀ c ∈ R, ∀ d ∈ R, c ≠ d → ¬ lewisWonSameAcross W c d ∧ ¬ lewisWonSameDown W c d) ∧\n    ∀ c ∈ W, (∃ d ∈ R, lewisWonSameAcross W c d) ∧ (∃ d ∈ R, lewisWonSameDown W c d)\n\nopen Classical in\nnoncomputable def lewisWonRookCount {n : ℕ} (W : Finset (LewisWonCell n)) : ℕ :=\n  (W.powerset.filter (fun R => lewisWonCompletePlacement W R)).card\n\n/-- Lewis and Won, Conjecture 3.10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 0 < r →\n    ( (∃ n : ℕ, 0 < n ∧ ∃ w : Equiv.Perm (Fin n), lewisWonRookCount (lewisWonWhiteCells w) = r)\n      ↔ (r ≠ 4 ∧ r ≠ 12 ∧ r % 4 ≠ 3) )\n",
+    "state": "preparing",
+    "target_digest": "c08a8f15237b0bee394834fc8ee2fe33636db1b33bd840a001d52294690f90ac"
+  },
+  "target_id": "proposition"
+}
